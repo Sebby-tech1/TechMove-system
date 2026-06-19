@@ -1,0 +1,51 @@
+﻿@model TechMove.Web.Models.ServiceRequest
+
+<h1>Create Service Request</h1>
+@if (!ViewData.ModelState.IsValid)
+{
+    <div class="alert alert-danger">
+        <ul>
+            @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+            {
+                <li>@error.ErrorMessage</li>
+            }
+        </ul>
+    </div>
+}
+
+<form asp-action="Create" enctype="multipart/form-data">
+    <div class="form-group">
+        <label asp-for="ContractId">Contract</label>
+        <select asp-for="ContractId" class="form-control" asp-items="ViewBag.ContractId"></select>
+        <span asp-validation-for="ContractId" class="text-danger"></span> 
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Description"></label>
+        <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+        <span asp-validation-for="Description" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="USDCost">Cost in USD</label>
+        <input asp-for="USDCost" class="form-control" type="number" step="0.01"/>
+        <span asp-validation-for="USDCost" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Status"></label>
+        <select asp-for="Status" class="form-control">
+        <option value="Pending">Pending</option>
+            <option value="InProgress">InProgress</option>
+            <option value="Completed">Completed</option>
+            <option value="Cancelled">Cancelled</option>
+            </select>
+            <span asp-validation-for="Status" class="text-danger"></span>
+    </div>
+    <br />
+
+    <button type="submit" class="btn btn-success">
+        Save
+    </button>
+</form>
+<a asp-action="Index">Back</a>

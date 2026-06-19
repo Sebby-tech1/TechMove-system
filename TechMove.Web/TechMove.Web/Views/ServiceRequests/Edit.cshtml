@@ -1,0 +1,30 @@
+﻿@model TechMove.Web.Models.ServiceRequest
+
+<h1>Edit Service Request</h1>
+
+<form asp-action="Edit" method="post">
+
+    <input type="hidden" asp-for="ServiceRequestId" />
+
+    <div class="form-group">
+        <label asp-for="Description">
+        </label>
+            <input asp-for="Description" class="form-control"/>
+       
+    </div>
+    <div class="form-group">
+        <label asp-for="DollarCost"></label>
+
+        <input asp-for="DollarCost" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Status"></label>
+
+        <input asp-for="Status" class="form-control" />
+    </div>
+    <br />
+
+    <button type="submit" class="btn btn-primary">Update</button>
+</form>
+        <a asp-action="Index">Back</a>

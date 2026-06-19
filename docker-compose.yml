@@ -1,0 +1,50 @@
+services:
+  sql-server-db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    pull_policy: never
+    container_name: glms-database
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "Password@123"
+    ports:
+      - "1433:1433"
+    volumes:
+      - sqldata:/var/opt/mssql
+    networks:
+      - glms-network
+
+  glms-backend-api:
+    build:
+      context: ./TechMove.API/TechMove.API
+    pull_policy: never
+    container_name: glms-api
+    ports:
+      - "5001:8080"
+    depends_on:
+      - sql-server-db
+    environment:
+      ConnectionStrings__DefaultConnection: "Server=sql-server-db;Database=GLMS;User Id=sa;Password=Password@123;TrustServerCertificate=True"
+    networks:
+      - glms-network
+
+  glms-frontend-web:
+    build:
+      context: ./TechMove.Web/TechMove.Web
+    pull_policy: never
+    container_name: glms-mvc
+    ports:
+      - "5000:8080"
+    depends_on:
+      - glms-backend-api
+    environment:
+      ConnectionStrings__DefaultConnection: "Server=sql-server-db;Database=GLMS;User Id=sa;Password=Password@123;TrustServerCertificate=True"
+      ApiUrl: "http://glms-backend-api:8080"
+    networks:
+      - glms-network
+
+networks:
+  glms-network:
+    driver: bridge
+
+volumes:
+  sqldata:

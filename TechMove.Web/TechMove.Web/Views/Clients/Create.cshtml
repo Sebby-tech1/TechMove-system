@@ -1,0 +1,23 @@
+﻿@model TechMove.Web.Models.Client
+
+<h1>Create Client</h1>
+
+<form asp-action="Create">
+    <div class="form-group">
+        <label>Name</label>
+        <input asp-for="Name" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label>Contact Details</label>
+        <input asp-for="ContactDetails" class="form-control"/>
+    </div>
+    <div class="form-group">
+        <label>Region</label>
+        <input asp-for="Region" class="form-control"/>
+    </div>
+    <br />
+    <button type="submit" class="btn btn-success">
+        Save
+    </button>
+</form>
+<a asp-action="Index">Back to List</a>

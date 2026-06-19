@@ -1,0 +1,187 @@
+/* GLOBAL */
+body {
+    background-color:azure;
+    font-family: 'Segoe UI', sans-serif;
+   
+}
+/* HERO SECTION */
+.hero-container {
+    background-image: linear-gradient( rgba(0,0,0,0.6), rgba(0,0,0,0.7)), url('/image/tech-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    min-height: 55vh;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 40px;
+}
+
+.hero-overlay {
+    width: 100%;
+    color: white;
+}
+/* DASHBOARD CARDS */
+.dashboard-card {
+    background: lightgrey;
+    padding: 25px 20px;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    transition: 0.3s ease;
+    height: 100%;
+}
+
+    .dashboard-card:hover {
+        transform: translateY(-10px);
+    }
+/* ICONS */
+.icon-box {
+    font-size: 50px;
+    color: #0d6efd;
+    margin-bottom: 20px;
+}
+/* BUTTONS */
+.btn-primary {
+    border-radius: 10px;
+    padding: 10px 20px;
+}
+
+.btn-light {
+    border-radius: 10px;
+}
+/* NAVBAR */
+.navbar {
+    box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+    background-color: darkslategrey;
+}
+/* TABLES */
+.table {
+    background: whitesmoke;
+    border-radius: 15px;
+    overflow: hidden;
+}
+/* STATS */
+.stats-section {
+    background: linear-gradient(135deg, #0d6efd, #6610f2);
+    color: white;
+    padding: 25px;
+    border-radius: 20px;
+}
+
+    .stats-section h2 {
+        font-size: 40px;
+        font-weight: bold;
+    }
+
+/* FIT PAGE TO SCREEN */
+html, body {
+    height: 100%;
+   overflow-x:hidden;
+}
+
+.container{
+    max-width: 1400px;
+}
+
+/* SMALLER TEXT */
+ 
+.hero-container h1{
+        font-size: 50px;
+}
+
+.hero-container p {
+    font-size: 20px;
+}
+
+/*COMPACT CARDS */
+.dashboard-card h3 {
+    font-size: 24px;
+}
+
+.dashboard-card p {
+    font-size: 15px;
+}
+
+/* REDUCE SECTION SPACING */
+
+.mt-5 {
+    margin-top: 2rem !important;
+}
+
+.mt-5 {
+    margin-top: 2rem !important;
+}
+
+/*CENTRE HOMEPAGE*/
+.home-wrapper {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/*  REDUCE EMPTY SPACE*/
+
+.container{
+    max-width: 1400px;
+}
+
+/*BETTER CARD SPACING*/
+.dashboard-card{
+        margin-bottom: 10px;
+
+}
+
+/* CUSTOM NAVBAR */
+.custom-navbar {
+    background: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 15px 30px;
+    border-radius: 15px;
+    margin: 15px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+/* BRAND */
+.navbar-brand {
+    color: white !important;
+    font-size: 28px;
+    letter-spacing: 1px;
+}
+/* NAV LINKS */
+.nav-link {
+    color: rgba(255,255,255,0.8) !important;
+    font-size: 17px;
+    margin-left: 20px;
+    transition: 0.3s ease;
+    position: relative;
+}
+    /* HOVER EFFECT */
+    .nav-link:hover {
+        color: white !important;
+        transform: translateY(-2px);
+    }
+    /* ACTIVE LINE EFFECT */
+    .nav-link::after {
+        content: '';
+        width: 0;
+        height: 2px;
+        background: #0d6efd;
+        position: absolute;
+        left: 0;
+        bottom: -5px;
+        transition: 0.3s;
+    }
+
+    .nav-link:hover::after {
+        width: 100%;
+    }
+/* MOBILE MENU */
+.navbar-toggler {
+    border: none;
+}
+/* STICKY NAVBAR */
+.custom-navbar {
+    position: sticky;
+    top: 10px;
+    z-index: 1000;
+}

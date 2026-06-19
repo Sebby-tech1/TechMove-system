@@ -1,0 +1,19 @@
+﻿@model TechMove.Web.Models.ServiceRequest
+
+<h1>Delete Service Request</h1>
+
+<h3>Are you sure?</h3>
+
+<div>
+    <p>@Model.Description</p>
+</div>
+
+<form asp-action="Delete" method="post">
+
+    <input type="hidden" asp-for="ServiceRequestId" />
+
+    <button type="submit" class="btn btn-danger">
+        Delete
+    </button>
+</form>
+<a asp-action="Index">Back</a>

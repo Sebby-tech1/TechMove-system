@@ -1,0 +1,26 @@
+# Visual Studio files
+.vs/
+
+# Build files
+bin/
+obj/
+
+# User settings
+*.user
+*.suo
+
+# Database files
+*.mdf
+*.ldf
+
+# Secrets
+appsettings.Development.json
+
+# Docker
+docker-compose.override.yml
+
+# Logs
+*.log
+
+# NuGet packages
+packages/

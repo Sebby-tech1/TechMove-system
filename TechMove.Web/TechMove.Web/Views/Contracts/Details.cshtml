@@ -1,0 +1,12 @@
+﻿@model TechMove.Web.Models.Contract
+
+<h1>Contract Details</h1>
+
+<div>
+    <p><strong>Client:</strong> @Model.Client?.Name</p>
+    <p><strong>Start Date: </strong> @Model.StartDate.ToShortDateString()</p>
+    <p><strong>End Date: </strong> @Model.EndDate.ToShortDateString()</p>
+    <p><strong>Status: </strong>@Model.Status</p>
+    <p><strong>Service Level:</strong> @Model.ServiceLevel</p>
+</div>
+<a asp-action="Index">Back</a>

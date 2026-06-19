@@ -1,0 +1,76 @@
+﻿@model IEnumerable<TechMove.Web.Models.Contract>
+    <h1>Contracts</h1>
+    <p>
+        <a asp-action="Create" class="btn btn-primary mb-3">
+            Create New Contract
+        </a>
+    </p>
+    <!--Search/Filter Form-->
+    <form method="get" asp-action="Index" class="mb-4">
+        <div class="row">
+            <div class="col-md-3">
+                <label>Start Date Form</label>
+                <input type="date" name="startDate" value="@ViewBag.StartDate" class="form-control" />
+            </div>
+            <div class="col-md-3">
+                <label>End Date To</label>
+            <input type="date" name="endDate" value="@ViewBag.EndDate" class="form-control" />
+        </div>
+        <div class="col-md-3">
+            <label>Status</label>
+            <select name="status" asp-items="ViewBag.StatusList" class="form-control">
+                <option value="">-- All Statuses --</option>
+            </select>
+        </div>
+        <div class="col-md-3" style="margin-top: 28px;">
+            <button type="submit" class="btn btn-secondary">
+                Search
+            </button>
+            <a asp-action="Index" class="btn btn-secondary">Clear</a>
+        </div>
+    </form>
+    <table class="table">
+        <thead>
+            <tr>
+                
+                <th>Client</th>
+                <th>Start Date</th>
+                <th>End Date</th>
+                <th>Status</th>
+                <th>Service Level</th>
+                <th>Signed Agreement</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+            <tr>
+                <td>
+                    @if (item.SignedAgreementPath != null)
+                    {
+                        <a asp-action="Download" asp-route-id="@item.Id" class="btn btn-sm btn-primary">
+                            Download PDF
+                        </a>
+                    }
+                    else
+                    {
+                        <span class="text-muted">No file</span>
+                    }
+                </td>
+                <td>@Html.DisplayFor(modelItem => item.Id)</td>
+                <td>@Html.DisplayFor(modelItem => item.Client.Name)</td>
+                <td>>@Html.DisplayFor(modelItem => item.StartDate)</td>
+                <td>@Html.DisplayFor(modelItem => item.EndDate)</td>
+                <td>>@Html.DisplayFor(modelItem => item.Status)</td>
+                <td>>@Html.DisplayFor(modelItem => item.ServiceLevel)</td>
+                <td>
+                    @Html.ActionLink("Edit","Edit",new { id = item.Id}) |
+                    @Html.ActionLink("Details", "Details", new { id = item.Id }) |
+                    @Html.ActionLink("Delete", "Delete", new { id = item.Id })
+
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>

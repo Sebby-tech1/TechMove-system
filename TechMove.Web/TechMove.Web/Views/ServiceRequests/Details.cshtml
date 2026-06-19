@@ -1,0 +1,12 @@
+﻿@model TechMove.Web.Models.ServiceRequest
+
+<h1>Service Request Details</h1>
+
+<div>
+    <p><strong>Contact ID:</strong> @Model.ContractId</p>
+    <p><strong>Description:</strong> @Model.Description</p>
+    <p><strong>USD Cost:</strong> @Model.DollarCost</p>
+    <p><strong>ZAR Cost:</strong> @Model.LocalCost</p>
+    <p><strong>Status:</strong> @Model.Status</p>
+</div>
+<a asp-action="Index">Back</a>

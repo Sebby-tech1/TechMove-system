@@ -1,0 +1,41 @@
+﻿@model IEnumerable<TechMove.Web.Models.ServiceRequest>
+
+    <h1>Service Requests</h1>
+
+    <p>
+        <a asp-action="Create" class="btn btn-primary">
+            Create New Request
+        </a>
+    </p>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Contract</th>
+                <th>Description</td>
+                <th>USD Cost</th>
+                <th>ZAR Cost</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+            <tr>
+                <td>@item.ContractId</td>
+                <td>@item.Description</td>
+                <td>@item.DollarCost.ToString("F2")</td>
+                <td>@item.LocalCost.ToString("F2")</td>
+                <td>@item.Status</td>
+
+                <td>
+                    @Html.ActionLink("Edit","Edit", new { id = item.ServiceRequestId}) |
+                    @Html.ActionLink("Details", "Details", new { id = item.ServiceRequestId }) |
+                    @Html.ActionLink("Delete", "Delete", new { id = item.ServiceRequestId })
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>

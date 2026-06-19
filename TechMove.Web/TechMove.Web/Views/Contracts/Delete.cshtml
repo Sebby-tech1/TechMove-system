@@ -1,0 +1,18 @@
+﻿@model TechMove.Web.Models.Contract
+
+<h1>Delete Contract</h1>
+
+<h3>Are you sure?</h3>
+
+<div>
+    <p>@Model.ServiceLevel</p>
+</div>
+
+<form asp-action="Delete">
+    <input type="hidden" asp-for="Id"/>
+
+    <button type="submit" class="btn btn-danger">
+        Delete
+    </button>
+</form>
+<a asp-action="Index">Back</a>
